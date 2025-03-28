@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List Améliorée</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        h2 {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            margin: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        input, select {
+            width: 70%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .add-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f9f9f9;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .task span {
+            flex: 1;
+            text-align: left;
+        }
+        .completed {
+            text-decoration: line-through;
+            color: grey;
+        }
+        .task button {
+            margin-left: 5px;
+            padding: 6px;
+        }
+        .validate-btn {
+            background: #2196F3;
+            color: white;
+        }
+        .delete-btn {
+            background: #f44336;
+            color: white;
+        }
+        .task-date {
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>📝 LST GI - Todo List Exercice 6</h2>
+    <div class="container">
+        <input type="text" id="taskInput" placeholder="Ajouter une tâche">
+        <button class="add-btn" onclick="addTask()">+</button>
+        
+        <br><br>
+        <select id="filter" onchange="filterTasks()">
+            <option value="all">Toutes</option>
+            <option value="completed">Complétées</option>
+            <option value="uncompleted">Non complétées</option>
+        </select>
+
+        <div id="taskList"></div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", loadTasks);
+
+        function addTask() {
+            let taskText = document.getElementById("taskInput").value;
+            if (taskText === "") return;
+
+            let taskDiv = createTaskElement(taskText, "uncompleted");
+            document.getElementById("taskList").appendChild(taskDiv);
+            saveTasks();
+            document.getElementById("taskInput").value = "";
+            filterTasks();
+        }
+
+        function createTaskElement(taskText, status) {
+            let taskDiv = document.createElement("div");
+            taskDiv.classList.add("task");
+            taskDiv.setAttribute("data-status", status);
+
+            let taskSpan = document.createElement("span");
+            taskSpan.textContent = taskText;
+
+            let dateSpan = document.createElement("span");
+            dateSpan.classList.add("task-date");
+            dateSpan.textContent = new Date().toLocaleString();
+
+            let validateBtn = document.createElement("button");
+            validateBtn.innerHTML = "✔";
+            validateBtn.classList.add("validate-btn");
+            validateBtn.onclick = function () {
+                taskSpan.classList.add("completed");
+                taskDiv.setAttribute("data-status", "completed");
+                validateBtn.disabled = true;
+                deleteBtn.disabled = true;
+                saveTasks();
+                filterTasks();
+            };
+
+            let deleteBtn = document.createElement("button");
+            deleteBtn.innerHTML = "✖";
+            deleteBtn.classList.add("delete-btn");
+            deleteBtn.onclick = function () {
+                taskDiv.remove();
+                saveTasks();
+            };
+
+            taskDiv.appendChild(taskSpan);
+            taskDiv.appendChild(dateSpan);
+            taskDiv.appendChild(validateBtn);
+            taskDiv.appendChild(deleteBtn);
+
+            if (status === "completed") {
+                taskSpan.classList.add("completed");
+                validateBtn.disabled = true;
+                deleteBtn.disabled = true;
+            }
+
+            return taskDiv;
+        }
+
+        function filterTasks() {
+            let filterValue = document.getElementById("filter").value;
+            let tasks = document.querySelectorAll(".task");
+
+            tasks.forEach(task => {
+                let status = task.getAttribute("data-status");
+
+                if (filterValue === "all") {
+                    task.style.display = "flex";
+                } else if (filterValue === "completed" && status === "completed") {
+                    task.style.display = "flex";
+                } else if (filterValue === "uncompleted" && status === "uncompleted") {
+                    task.style.display = "flex";
+                } else {
+                    task.style.display = "none";
+                }
+            });
+        }
+
+        function saveTasks() {
+            let tasks = [];
+            document.querySelectorAll(".task").forEach(task => {
+                tasks.push({
+                    text: task.children[0].textContent,
+                    status: task.getAttribute("data-status"),
+                    date: task.children[1].textContent
+                });
+            });
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+        }
+
+        function loadTasks() {
+            let savedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
+            savedTasks.forEach(task => {
+                let taskDiv = createTaskElement(task.text, task.status);
+                document.getElementById("taskList").appendChild(taskDiv);
+            });
+            filterTasks();
+        }
+    </script>
+
+</body>
+</html>

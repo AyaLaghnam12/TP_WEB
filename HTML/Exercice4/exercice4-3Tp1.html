@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facture et Formulaire</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .section {
+            width: 90%;
+            border: 2px solid black;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="section">
+            <h2>Facture</h2>
+            <p>Bienvenue chez Nous.</p>
+            <p><a href="#">Link1</a> | <a href="#">Link2</a> | <a href="#">Link3</a></p>
+            
+            <h2>Fournisseur</h2>
+            <label>Choisissez un fournisseur:
+                <select>
+                    <option>Fournisseur 1</option>
+                    <option>Fournisseur 2</option>
+                    <option>Fournisseur 3</option>
+                </select>
+            </label>
+            <br><br>
+
+            <h3>Formulaire</h3>
+            <form>
+                <label>Type de profession :</label>
+                <input type="radio" name="profession" value="Personnel" onclick="toggleTVA()"> Personnel
+                <input type="radio" name="profession" value="Professionnel" onclick="toggleTVA()"> Professionnel<br><br>
+
+                <div id="tvaSection" style="display: none;">
+                    <label>Numéro de TVA: <input type="text"></label>
+                    <br><br>
+                </div>
+
+                <label>Prénom: <input type="text" placeholder="Saisir votre prénom"></label><br><br>
+                <label>Nom: <input type="text" placeholder="Saisir votre nom"></label><br><br>
+
+                <label>sexe</label><br>
+                <input type="radio" name="sexe" value="male"> Mâle<br>
+                <input type="radio" name="sexe" value="female"> Femelle<br>
+                <input type="radio" name="sexe" value="other"> Autre<br><br>
+
+                <label>Email: <input type="email"></label><br><br>
+                <label>Téléphone: <input type="text"></label><br><br>
+
+                <label>Adresse: <input type="text"></label><br><br>
+                <label>Région: <input type="text"></label><br><br>
+                <label>Ville: <input type="text"></label><br><br>
+                <label>Code Postal: <input type="text"></label><br><br>
+
+                <label>Carte de paiement:</label><br>
+                <select>
+                    <option>Visa</option>
+                    <option>MasterCard</option>
+                    <option>PayPal</option>
+                </select>
+                <br><br>
+
+                <button type="submit">Valider</button>
+                <button type="reset">Réinitialiser</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleTVA() {
+            const proSelected = document.querySelector('input[value="Professionnel"]').checked;
+            document.getElementById("tvaSection").style.display = proSelected ? "block" : "none";
+        }
+    </script>
+</body>
+</html>

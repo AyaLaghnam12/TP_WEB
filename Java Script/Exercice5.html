@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire avec Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Formulaire d'inscription</h2>
+    <form id="formulaire">
+        
+        <label>Sexe :
+            <input type="radio" name="sexe" value="Homme"> Homme
+            <input type="radio" name="sexe" value="Femme"> Femme
+        </label>
+        <span class="error" id="errorSexe"></span>
+
+        <label>Nom : <input type="text" id="nom"></label>
+        <span class="error" id="errorNom"></span>
+
+        <label>Prénom : <input type="text" id="prenom"></label>
+        <span class="error" id="errorPrenom"></span>
+
+        <label>Âge : <input type="text" id="age"></label>
+        <span class="error" id="errorAge"></span>
+
+        <label>Pseudo : <input type="text" id="pseudo"></label>
+        <span class="error" id="errorPseudo"></span>
+
+        <label>Mot de passe : <input type="password" id="password"></label>
+        <span class="error" id="errorPassword"></span>
+
+        <label>Confirmation du mot de passe : <input type="password" id="confirmPassword"></label>
+        <span class="error" id="errorConfirmPassword"></span>
+
+        <label>Pays :
+            <select id="pays">
+                <option value="">Sélectionnez votre pays</option>
+                <option value="France">France</option>
+                <option value="Maroc">Maroc</option>
+                <option value="Canada">Canada</option>
+            </select>
+        </label>
+        <span class="error" id="errorPays"></span>
+
+        <label>
+            <input type="checkbox" id="newsletter"> Je désire recevoir la newsletter chaque mois.
+        </label>
+
+        <br><br>
+        <button type="button" onclick="validerFormulaire()">M'inscrire</button>
+        <button type="reset">Réinitialiser</button>
+
+    </form>
+
+    <script>
+        function validerFormulaire() {
+            let valide = true;
+
+            // Réinitialiser les erreurs
+            document.querySelectorAll(".error").forEach(e => e.textContent = "");
+
+            // Vérification du sexe
+            let sexeSelectionne = document.querySelector('input[name="sexe"]:checked');
+            if (!sexeSelectionne) {
+                document.getElementById("errorSexe").textContent = "Vous devez sélectionner votre sexe.";
+                valide = false;
+            }
+
+            // Vérification du nom
+            let nom = document.getElementById("nom").value.trim();
+            if (nom.length < 2) {
+                document.getElementById("errorNom").textContent = "Le nom doit contenir au moins 2 caractères.";
+                valide = false;
+            }
+
+            // Vérification du prénom
+            let prenom = document.getElementById("prenom").value.trim();
+            if (prenom.length < 2) {
+                document.getElementById("errorPrenom").textContent = "Le prénom doit contenir au moins 2 caractères.";
+                valide = false;
+            }
+
+            // Vérification de l'âge
+            let age = document.getElementById("age").value.trim();
+            if (!/^\d+$/.test(age) || age < 5 || age > 140) {
+                document.getElementById("errorAge").textContent = "L'âge doit être un nombre entre 5 et 140.";
+                valide = false;
+            }
+
+            // Vérification du pseudo
+            let pseudo = document.getElementById("pseudo").value.trim();
+            if (pseudo.length < 4) {
+                document.getElementById("errorPseudo").textContent = "Le pseudo doit contenir au moins 4 caractères.";
+                valide = false;
+            }
+
+            // Vérification du mot de passe
+            let password = document.getElementById("password").value.trim();
+            if (password.length < 6) {
+                document.getElementById("errorPassword").textContent = "Le mot de passe doit contenir au moins 6 caractères.";
+                valide = false;
+            }
+
+            // Vérification de la confirmation du mot de passe
+            let confirmPassword = document.getElementById("confirmPassword").value.trim();
+            if (confirmPassword !== password) {
+                document.getElementById("errorConfirmPassword").textContent = "Les mots de passe ne correspondent pas.";
+                valide = false;
+            }
+
+            // Vérification du pays
+            let pays = document.getElementById("pays").value;
+            if (pays === "") {
+                document.getElementById("errorPays").textContent = "Vous devez sélectionner un pays.";
+                valide = false;
+            }
+
+            // Affichage final
+            if (valide) {
+                alert("Formulaire validé avec succès !");
+            }
+        }
+    </script>
+
+</body>
+</html>
