@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exercices web d’Aya Laghnam : démos HTML et JavaScript, liste de tâches et validation de formulaire.">
+  <title>Aya Laghnam — Laboratoire Web</title>
+  <style>
+    :root { color-scheme: dark; --bg: #10131b; --panel: #191e2b; --text: #edf1fa; --muted: #adb9ce; --accent: #a8edcf; --line: #354057; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, sans-serif; }
+    main, footer { width: min(1050px, 100% - 40px); margin: auto; }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    a:hover { color: white; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    .brand { color: var(--text); font-weight: 700; text-decoration: none; letter-spacing: .02em; }
+    header { padding: 65px 0 40px; max-width: 780px; }
+    .eyebrow { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.3rem); line-height: 1.1; letter-spacing: -.04em; margin: 18px 0 24px; }
+    .intro { color: var(--muted); font-size: 1.15rem; max-width: 680px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
+    article { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; }
+    .tag { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+    h2 { line-height: 1.3; margin: 12px 0; font-size: 1.35rem; }
+    article p { color: var(--muted); margin: 0 0 24px; }
+    article a { margin-top: auto; font-weight: 600; }
+    aside { margin: 35px 0; padding: 22px 26px; border-left: 3px solid var(--accent); background: var(--panel); color: var(--muted); }
+    aside strong { color: var(--text); }
+    footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Navigation principale">
+      <a class="brand" href="https://github.com/AyaLaghnam12">AYA LAGHNAM / WEB</a>
+      <a href="https://github.com/AyaLaghnam12/TP_WEB">Consulter le code sur GitHub</a>
+    </nav>
+    <header>
+      <p class="eyebrow">Travaux pratiques · HTML & JavaScript</p>
+      <h1>Apprendre le Web,<br>par la pratique.</h1>
+      <p class="intro">Des exercices à ouvrir, manipuler et explorer : formulaires, tableaux et interactions dans le navigateur. Sans compte et sans installation.</p>
+    </header>
+    <section class="grid" aria-label="Exercices à essayer">
+      <article>
+        <span class="tag">JavaScript · DOM · Stockage local</span>
+        <h2>Liste de tâches</h2>
+        <p>Ajouter une tâche, la terminer et filtrer la liste. Les tâches sont conservées dans ce navigateur après rechargement.</p>
+        <a href="Java%20Script/execice6.html">Essayer la liste de tâches →</a>
+      </article>
+      <article>
+        <span class="tag">JavaScript · Validation</span>
+        <h2>Formulaire interactif</h2>
+        <p>Tester les champs obligatoires, les contraintes de saisie et les messages d’erreur. Aucune inscription réelle n’est créée.</p>
+        <a href="Java%20Script/Exercice5.html">Tester le formulaire →</a>
+      </article>
+      <article>
+        <span class="tag">JavaScript · Manipulation du DOM</span>
+        <h2>Gestion d’équipe</h2>
+        <p>Découvrir un exercice de manipulation d’une liste avec des actions exécutées côté navigateur.</p>
+        <a href="Java%20Script/Exercice4.html">Ouvrir l’exercice →</a>
+      </article>
+      <article>
+        <span class="tag">HTML · Tableaux</span>
+        <h2>Planning des tâches</h2>
+        <p>Explorer la structure d’un tableau HTML avec des cellules fusionnées pour représenter un planning.</p>
+        <a href="HTML/Exercice%203/tableau2.html">Voir le planning →</a>
+      </article>
+      <article>
+        <span class="tag">HTML · Structure</span>
+        <h2>Listes HTML</h2>
+        <p>Observer les listes et leur organisation dans une page de travaux pratiques.</p>
+        <a href="HTML/Exercice1/exercice1TP1.html">Voir les listes →</a>
+      </article>
+      <article>
+        <span class="tag">HTML · Formulaires</span>
+        <h2>Formulaire d’inscription</h2>
+        <p>Une page de formulaire HTML pour étudier les différents champs. Exercice de structure, sans service d’inscription.</p>
+        <a href="HTML/Exercice4/exercice4-2tp1.html">Explorer le formulaire →</a>
+      </article>
+    </section>
+    <aside>
+      <strong>Un laboratoire pédagogique, pas un service en production.</strong><br>
+      Utiliser uniquement des données fictives. Les exercices PHP et les bases de données ne sont pas déployés ici.
+      Les limites des exercices sont détaillées dans le <a href="https://github.com/AyaLaghnam12/TP_WEB#readme">README</a>.
+    </aside>
+  </main>
+  <footer>Projet TP_WEB · <a href="https://github.com/AyaLaghnam12">Retour au portfolio GitHub</a></footer>
+</body>
+</html>
