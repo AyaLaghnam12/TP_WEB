@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facture et Formulaire</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .section {
+            width: 90%;
+            border: 2px solid black;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="section">
+            <h2>Facture</h2>
+            <p>Bienvenue chez Nous.</p>
+            
+            <h2>Fournisseur</h2>
+            <label>Choisissez un fournisseur:
+                <select id="fournisseur" required>
+                    <option value="">Choisissez...</option>
+                    <option>Fournisseur 1</option>
+                    <option>Fournisseur 2</option>
+                    <option>Fournisseur 3</option>
+                </select>
+            </label>
+            <br><br>
+
+            <h3>Formulaire</h3>
+            <form id="factureForm" onsubmit="return validateForm()">
+                <label>Type de profession :</label>
+                <input type="radio" name="profession" value="Personnel" onclick="toggleTVA()" required> Personnel
+                <input type="radio" name="profession" value="Professionnel" onclick="toggleTVA()" required> Professionnel
+                <span class="error" id="professionError"></span>
+                <br><br>
+
+                <div id="tvaSection" style="display: none;">
+                    <label>Numéro de TVA: <input type="text" id="tva" required></label>
+                    <span class="error" id="tvaError"></span>
+                    <br><br>
+                </div>
+
+                <label>Prénom: <input type="text" id="prenom" required></label>
+                <span class="error" id="prenomError"></span>
+                <br><br>
+
+                <label>Nom: <input type="text" id="nom" required></label>
+                <span class="error" id="nomError"></span>
+                <br><br>
+
+                <label>Sexe</label><br>
+                <input type="radio" name="sexe" value="male" required> Mâle<br>
+                <input type="radio" name="sexe" value="female" required> Femelle<br>
+                <input type="radio" name="sexe" value="other" required> Autre<br>
+                <span class="error" id="sexeError"></span>
+                <br><br>
+                
+                <label>Email: <input type="email" id="email" required></label>
+                <span class="error" id="emailError"></span>
+                <br><br>
+
+                <label>Téléphone: <input type="text" id="telephone" required></label>
+                <span class="error" id="telephoneError"></span>
+                <br><br>
+
+                <label>Adresse: <input type="text" id="adresse" required></label>
+                <span class="error" id="adresseError"></span>
+                <br><br>
+
+                <label>Région: <input type="text" id="region" required></label>
+                <span class="error" id="regionError"></span>
+                <br><br>
+
+                <label>Code Postal: <input type="text" id="codePostal" required></label>
+                <span class="error" id="codePostalError"></span>
+                <br><br>
+                
+                <label>Carte de paiement:</label>
+                <select id="cartePaiement" required>
+                    <option value="">Choisissez...</option>
+                    <option value="Visa">Visa</option>
+                    <option value="MasterCard">MasterCard</option>
+                    <option value="PayPal">PayPal</option>
+                </select>
+                <span class="error" id="cartePaiementError"></span>
+                <br><br>
+
+                <label>Ville:</label>
+                <select id="ville" onchange="updateProvince()" required>
+                    <option value="">Choisissez...</option>
+                    <option value="Casablanca">Casablanca</option>
+                    <option value="Rabat">Rabat</option>
+                    <option value="Marrakech">Marrakech</option>
+                </select>
+                <span class="error" id="villeError"></span>
+                <br><br>
+
+                <label>Province:</label>
+                <select id="province" required>
+                    <option value="">Choisissez...</option>
+                </select>
+                <span class="error" id="provinceError"></span>
+                <br><br>
+
+                <button type="submit">Valider</button>
+                <button type="reset">Réinitialiser</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+
+        //Question 1:
+        function toggleTVA() {
+            const proSelected = document.querySelector('input[value="Professionnel"]').checked;
+            document.getElementById("tvaSection").style.display = proSelected ? "block" : "none";
+        }
+
+        //Question 2:
+        function validateForm() {
+            let isValid = true;
+
+            
+            clearErrors();
+
+            
+            const fields = [
+                {id: "fournisseur", name: "Fournisseur"},
+                {id: "prenom", name: "Prénom"},
+                {id: "nom", name: "Nom"},
+                {id: "email", name: "Email"},
+                {id: "telephone", name: "Téléphone"},
+                {id: "adresse", name: "Adresse"},
+                {id: "region", name: "Région"},
+                {id: "codePostal", name: "Code Postal"},
+                {id: "cartePaiement", name: "Carte de paiement"},
+                {id: "ville", name: "Ville"},
+                {id: "province", name: "Province"},
+                {id: "sexe", name: "Sexe"}
+            ];
+
+            fields.forEach(field => {
+                const element = document.getElementById(field.id);
+                if (!element.value || (element.type === 'radio' && !document.querySelector(`input[name=${field.id}]:checked`))) {
+                    showError(field.id + "Error", `${field.name} est requis.`);
+                    isValid = false;
+                }
+            });
+
+          
+            if (!isValid) {
+                alert("Veuillez remplir tous les champs manquants.");
+                return false;
+            }
+
+            
+            alert("Formulaire soumis avec succès !");
+            return true;
+        }
+
+        function showError(id, message) {
+            document.getElementById(id).textContent = message;
+        }
+
+        function clearErrors() {
+            document.querySelectorAll(".error").forEach(el => el.textContent = "");
+        }
+
+        function updateProvince() {
+            const provinceSelect = document.getElementById("province");
+            const ville = document.getElementById("ville").value;
+            const provinces = {
+                "Casablanca": ["Aïn Sebaâ", "Maarif", "Sidi Bernoussi"],
+                "Rabat": ["Agdal", "Hassan", "Yacoub El Mansour"],
+                "Marrakech": ["Gueliz", "Medina", "Menara"]
+            };
+
+            provinceSelect.innerHTML = "<option value=''>Choisissez...</option>";
+            if (ville in provinces) {
+                provinces[ville].forEach(province => {
+                    let option = document.createElement("option");
+                    option.value = province;
+                    option.textContent = province;
+                    provinceSelect.appendChild(option);
+                });
+            }
+        }
+
+        
+    </script>
+</body>
+</html>

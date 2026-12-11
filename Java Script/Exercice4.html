@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Équipe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .underline {
+            font-weight: bold;
+            text-decoration: underline;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <span class="underline">Gestion Équipe</span>
+    <div class="section">
+        <span class="underline">Équipe</span>
+        <select id="selectEquipe" onchange="listeEtudiants()"></select>
+    </div>
+    <div class="section">
+        <span class="underline">Gestion Étudiant</span>
+        <select id="selectEtudiant"></select>
+    </div>
+    <script>
+        class Etudiant {
+            constructor(idEdt, nomEdt) {
+                this.idEdt = idEdt;
+                this.nomEdt = nomEdt;
+            }
+
+            afficheInfos() {
+                return `ID: ${this.idEdt}, Nom: ${this.nomEdt}`;
+            }
+        }
+
+        class Equipe {
+            constructor(idEq, nomEq) {
+                this.idEq = idEq;
+                this.nomEq = nomEq;
+                this.etudiants = [];
+            }
+
+            ajouterEtudiant(etudiant) {
+                this.etudiants.push(etudiant);
+            }
+
+            afficheInfos() {
+                return `Équipe: ${this.nomEq}, Étudiants: ${this.etudiants.map(e => e.nomEdt).join(", ")}`;
+            }
+        }
+
+        let equipeA = new Equipe(1, "Equipe A");
+        let equipeB = new Equipe(2, "Equipe B");
+
+        equipeA.ajouterEtudiant(new Etudiant(101, "Ali"));
+        equipeA.ajouterEtudiant(new Etudiant(102, "Mohamed"));
+
+        equipeB.ajouterEtudiant(new Etudiant(201, "Amina"));
+        equipeB.ajouterEtudiant(new Etudiant(202, "Nina"));
+        equipeB.ajouterEtudiant(new Etudiant(203, "Hajar"));
+
+        function remplirEquipe() {
+            let selectEquipe = document.getElementById("selectEquipe");
+            let equipes = [equipeA, equipeB];
+            selectEquipe.innerHTML = "<option value=''>Choisissez...</option>";
+            equipes.forEach(equipe => {
+                let option = document.createElement("option");
+                option.value = equipe.idEq;
+                option.textContent = equipe.nomEq;
+                selectEquipe.appendChild(option);
+            });
+        }
+
+        function listeEtudiants() {
+            let selectEquipe = document.getElementById("selectEquipe");
+            let selectEtudiant = document.getElementById("selectEtudiant");
+            let equipes = { 1: equipeA, 2: equipeB };
+            let equipeSelectionnee = equipes[selectEquipe.value];
+            selectEtudiant.innerHTML = "<option value=''>Choisissez...</option>";
+            if (equipeSelectionnee) {
+                equipeSelectionnee.etudiants.forEach(etudiant => {
+                    let option = document.createElement("option");
+                    option.value = etudiant.idEdt;
+                    option.textContent = etudiant.nomEdt;
+                    selectEtudiant.appendChild(option);
+                });
+            }
+        }
+
+        remplirEquipe();
+    </script>
+</body>
+</html>

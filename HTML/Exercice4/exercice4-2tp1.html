@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire d'Inscription</title>
+</head>
+<body>
+
+    <h2>Formulaire d'Inscription</h2>
+    <form>
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" placeholder="Saisir votre nom"><br><br>
+
+        <label for="prenom">Prénom :</label>
+        <input type="text" id="prenom" name="prenom" placeholder="Saisir votre prénom"><br><br>
+
+        <label for="pays">Pays :</label>
+        <select id="pays" name="pays">
+            <option value="">-- Sélectionner un pays --</option>
+            <option value="france">France</option>
+            <option value="belgique">Belgique</option>
+            <option value="canada">Canada</option>
+            <option value="maroc">Maroc</option>
+            <option value="tunisie">Tunisie</option>
+        </select><br><br>
+
+        <label>Sexe :</label>
+        <input type="radio" name="sexe" value="masculin"> Masculin
+        <input type="radio" name="sexe" value="féminin"> Féminin<br><br>
+
+        <label>Photo :</label>
+        <input type="file" name="photo"><br><br>
+
+        <label for="langues">Langages préférés :</label>
+        <select id="langues" name="langues">
+            <option value="">-- Sélectionner un langage --</option>
+            <option value="java">Java</option>
+            <option value="c">C</option>
+            <option value="c++">C++</option>
+            <option value="php">PHP</option>
+        </select><br><br>
+
+        <label>Domaines d'activités :</label>
+        <input type="checkbox" name="domaine" value="informatique"> Informatique
+        <input type="checkbox" name="domaine" value="gestion"> Gestion
+        <input type="checkbox" name="domaine" value="comptabilité"> Comptabilité<br><br>
+
+        <button type="submit">Envoyer</button>
+        <button type="reset">Annuler</button>
+    </form>
+
+</body>
+</html>

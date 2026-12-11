@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planning des Tâches</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 20px;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <th rowspan="2">Équipe</th>
+            <th colspan="5">Janvier</th>
+            <th rowspan="2">Semaine</th>
+        </tr>
+        <tr>
+            <th>Lundi</th>
+            <th>Mardi</th>
+            <th>Mercredi</th>
+            <th>Jeudi</th>
+            <th>Vendredi</th>
+        </tr>
+        <tr>
+            <td>Équipe 1</td>
+            <td colspan="3">Tâche 1</td>
+            <td colspan="2">Tâche 2</td>
+            <td rowspan="2">Semaine 1</td>
+        </tr>
+        <tr>
+            <td>Équipe 2</td>
+            <td colspan="3">Tâche 1</td>
+            <td colspan="2">Tâche 2</td>
+        </tr>
+        <tr>
+            <td>Équipe 1</td>
+            <td>Tâche 3</td>
+            <td colspan="3">Tâche 4</td>
+            <td>Tâche 5</td>
+            <td rowspan="2">Semaine 2</td>
+        </tr>
+        <tr>
+            <td>Équipe 2</td>
+            <td colspan="2">Tâche 3</td>
+            <td colspan="3">Tâche 4</td>
+        </tr>
+        <tr>
+            <td>Équipe 1</td>
+            <td colspan="3">Tâche 5</td>
+            <td colspan="2">Tâche 6</td>
+            <td rowspan="2">Semaine 3</td>
+        </tr>
+        <tr>
+            <td>Équipe 2</td>
+            <td>Tâche 5</td>
+            <td colspan="4">Tâche 6</td>
+        </tr>
+        <tr>
+            <td>Équipe 1</td>
+            <td colspan="3">Tâche 7</td>
+            <td colspan="2">Tâche 8</td>
+            <td rowspan="2">Semaine 4</td>
+        </tr>
+        <tr>
+            <td>Équipe 2</td>
+            <td colspan="3">Tâche 7</td>
+            <td colspan="2">Tâche 8</td>
+        </tr>
+    </table>
+</body>
+</html>
